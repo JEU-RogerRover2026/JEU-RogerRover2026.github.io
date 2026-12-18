@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier cuisine — Sablés et cookies fusées</title>
+<style>
+:root{color-scheme:dark;--bg:#070d19;--panel:#101a2b;--panel2:#0b1423;--ink:#edf2f7;--muted:#aab6c6;--orange:#fb923c;--purple:#c4a1ff;--blue:#8bd5ff;--line:#344256}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.page{max-width:1000px;margin:auto;padding:28px 22px 50px}
+header{padding:24px 26px;border:1px solid #8a4b24;border-radius:16px;background:linear-gradient(110deg,#5b2b163d,transparent);display:flex;justify-content:space-between;align-items:center;gap:20px}
+.kicker{font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:var(--orange);font-weight:800}
+h1{font-size:clamp(25px,4vw,36px);line-height:1.15;margin:7px 0}
+.subtitle{margin:0;color:var(--muted)}
+button{border:0;border-radius:10px;padding:12px 16px;background:var(--orange);color:#171717;font-weight:800;cursor:pointer}
+.intro{margin:18px 0;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)}
+.info{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.info span{border:1px solid var(--line);border-radius:8px;padding:6px 10px;color:var(--muted);font-size:12px}
+.recipe{margin:22px 0;padding:22px;border:1px solid var(--line);border-radius:16px;background:var(--panel);break-inside:avoid}
+.recipe.nature{border-top:4px solid var(--orange)}
+.recipe.choco{border-top:4px solid var(--purple)}
+.recipe.cookies{border-top:4px solid var(--blue)}
+.recipe-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:16px}
+h2{font-size:21px;margin:0}
+.nature h2{color:var(--orange)}.choco h2{color:var(--purple)}.cookies h2{color:var(--blue)}
+.yield{font-size:12px;color:var(--muted);white-space:nowrap}
+.columns{display:grid;grid-template-columns:minmax(210px,.78fr) minmax(0,1.5fr);gap:22px}
+.section{padding:14px 16px;border:1px solid var(--line);border-radius:11px;background:var(--panel2)}
+h3{font-size:13px;text-transform:uppercase;letter-spacing:.08em;margin:0 0 11px;color:#fff}
+ul,ol{padding-left:20px;margin:0}
+li{margin:0 0 7px}
+.tip{margin-top:14px;padding:11px 14px;border:1px solid var(--line);border-radius:9px;color:var(--muted);font-size:13px}
+.bottom-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.small-card{padding:17px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)}
+.small-card h3{color:var(--orange)}
+.warning{margin-top:16px;padding:15px 17px;border:1px solid #85404b;border-radius:11px;background:#32151d;color:#f5d9de}
+.warning h3{color:#ffb4c0}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:25px}
+@media(max-width:680px){header{align-items:flex-start;flex-direction:column}.columns,.bottom-grid{grid-template-columns:1fr}.recipe-head{align-items:flex-start;flex-direction:column}.yield{white-space:normal}}
+@media print{
+ @page{size:A4;margin:12mm}
+ :root{color-scheme:light}
+ body{background:#fff;color:#111;font-size:9.5pt;line-height:1.4}
+ .page{max-width:none;padding:0}
+ header{background:#f5f5f5;border:1px solid #999;padding:12px 15px}
+ .kicker,.nature h2,.small-card h3{color:#87400b}
+ h1,h2,h3{color:#111!important}
+ .subtitle,.yield,.info span{color:#444}
+ button{display:none}
+ .intro,.recipe,.section,.small-card{background:#fff;color:#111;border-color:#aaa}
+ .intro{padding:10px 12px;margin:10px 0}
+ .recipe{padding:13px;margin:12px 0;break-inside:avoid}
+ .recipe-head{margin-bottom:9px;padding-bottom:8px}
+ .columns{gap:10px;grid-template-columns:.78fr 1.5fr}
+ .section{padding:9px 10px}
+ h3{margin-bottom:6px}
+ li{margin-bottom:4px}
+ .tip{color:#333;border-color:#aaa;margin-top:8px;padding:8px 10px}
+ .bottom-grid{gap:10px;margin-top:12px}
+ .small-card{padding:10px}
+ .warning{background:#fff;color:#222;border-color:#999;padding:10px;margin-top:10px}
+ footer{color:#444;margin-top:12px}
+}
+</style>
+</head>
+<body>
+<main class="page">
+<header>
+ <div><div class="kicker">Atelier cuisine</div><h1>Les recettes de l’atelier fusées</h1><p class="subtitle">Deux pâtes à sablés et une pâte à cookies aux pépites de chocolat.</p></div>
+ <button type="button" onclick="window.print()">Imprimer les recettes</button>
+</header>
+
+<section class="intro">
+ <strong>Avant de commencer</strong>
+ <p>Prépare ton plan de travail, pèse les ingrédients et lis toute la recette avant de te lancer. Les quantités ci-dessous donnent environ 20 à 25 petits sablés par pâte et 15 à 18 cookies selon leur taille.</p>
+ <div class="info"><span>Préparation : 15 à 20 min</span><span>Repos : 30 min à 1 h selon la recette</span><span>Four : 170 à 180 °C</span></div>
+</section>
+
+<section class="recipe nature">
+ <div class="recipe-head"><h2>1. Sablés nature</h2><span class="yield">Environ 20 à 25 pièces · repos 30 min · cuisson 10 à 12 min</span></div>
+ <div class="columns">
+  <div class="section"><h3>Ingrédients</h3><ul>
+   <li>250 g de farine</li><li>125 g de beurre doux, mou</li><li>100 g de sucre</li><li>1 œuf</li><li>1 c. à café d’extrait de vanille (facultatif)</li><li>1 pincée de sel</li>
+  </ul></div>
+  <div class="section"><h3>Étapes</h3><ol>
+   <li>Dans un saladier, travaille le beurre mou avec le sucre jusqu’à obtenir une crème.</li>
+   <li>Ajoute l’œuf, la vanille et le sel. Mélange.</li>
+   <li>Incorpore la farine petit à petit. Rassemble la pâte sans la pétrir longtemps.</li>
+   <li>Forme un disque, enveloppe-le et laisse-le reposer 30 minutes au réfrigérateur.</li>
+   <li>Préchauffe le four à 170 °C. Étale la pâte sur 4 à 5 mm d’épaisseur sur un plan légèrement fariné.</li>
+   <li>Découpe les formes avec l’emporte-pièce et dépose-les sur une plaque recouverte de papier cuisson.</li>
+   <li>Fais cuire 10 à 12 minutes. Les bords doivent à peine dorer. Laisse refroidir avant de déplacer les sablés.</li>
+  </ol></div>
+ </div>
+ <p class="tip"><strong>Astuce :</strong> si la pâte colle au rouleau ou à l’emporte-pièce, remets-la 10 minutes au frais plutôt que d’ajouter beaucoup de farine.</p>
+</section>
+
+<section class="recipe choco">
+ <div class="recipe-head"><h2>2. Sablés au chocolat</h2><span class="yield">Environ 20 à 25 pièces · repos 30 min · cuisson 10 à 12 min</span></div>
+ <div class="columns">
+  <div class="section"><h3>Ingrédients</h3><ul>
+   <li>220 g de farine</li><li>30 g de cacao en poudre non sucré</li><li>125 g de beurre doux, mou</li><li>100 g de sucre</li><li>1 œuf</li><li>1 pincée de sel</li><li>1 à 2 c. à soupe de lait, seulement si la pâte est trop sèche</li>
+  </ul></div>
+  <div class="section"><h3>Étapes</h3><ol>
+   <li>Dans un saladier, travaille le beurre mou avec le sucre.</li>
+   <li>Ajoute l’œuf et le sel. Mélange.</li>
+   <li>Dans un autre bol, mélange la farine et le cacao, puis incorpore-les progressivement.</li>
+   <li>Rassemble la pâte sans trop la pétrir. Si elle s’effrite et ne s’assemble pas, ajoute le lait une cuillère à soupe à la fois.</li>
+   <li>Forme un disque, enveloppe-le et laisse-le reposer 30 minutes au réfrigérateur.</li>
+   <li>Préchauffe le four à 170 °C. Étale la pâte sur 4 à 5 mm et découpe les formes.</li>
+   <li>Dépose-les sur une plaque recouverte de papier cuisson. Fais cuire 10 à 12 minutes. Laisse refroidir : les sablés durcissent en refroidissant.</li>
+  </ol></div>
+ </div>
+ <p class="tip"><strong>Astuce :</strong> choisis du cacao non sucré, et non une poudre chocolatée pour petit-déjeuner, pour obtenir une vraie saveur chocolatée.</p>
+</section>
+
+<section class="recipe cookies">
+ <div class="recipe-head"><h2>3. Cookies aux pépites de chocolat</h2><span class="yield">Environ 15 à 18 cookies · repos 1 h · cuisson 10 à 12 min</span></div>
+ <div class="columns">
+  <div class="section"><h3>Ingrédients</h3><ul>
+   <li>250 g de farine</li><li>125 g de beurre doux, mou</li><li>60 g de sucre blanc</li><li>60 g de cassonade (sucre roux)</li><li>1 œuf</li><li>1 c. à café d’extrait de vanille</li><li>½ c. à café de levure chimique</li><li>1 pincée de sel</li><li>120 g de pépites de chocolat</li>
+  </ul></div>
+  <div class="section"><h3>Étapes</h3><ol>
+   <li>Dans un saladier, mélange le beurre mou avec les deux sucres jusqu’à obtenir une préparation crémeuse.</li>
+   <li>Ajoute l’œuf et la vanille. Mélange.</li>
+   <li>Dans un autre récipient, mélange la farine, la levure et le sel. Verse ce mélange dans le saladier et mélange juste assez pour obtenir une pâte.</li>
+   <li>Ajoute les pépites de chocolat et répartis-les dans la pâte.</li>
+   <li>Couvre et place la pâte au réfrigérateur pendant 1 heure. Ce repos aide les cookies à moins s’étaler.</li>
+   <li>Préchauffe le four à 180 °C. Forme des boules de pâte et dépose-les sur une plaque recouverte de papier cuisson, en les espaçant bien.</li>
+   <li>Aplatis-les légèrement. Fais cuire 10 à 12 minutes : les bords doivent être pris et le centre encore un peu tendre.</li>
+   <li>Laisse reposer 5 minutes sur la plaque, puis déplace les cookies avec une spatule pour les laisser refroidir.</li>
+  </ol></div>
+ </div>
+ <p class="tip"><strong>À savoir :</strong> cette pâte donne des cookies ronds et moelleux, pas des formes nettes à l’emporte-pièce. Pour garder leur forme, ne les aplatis pas trop et espace-les sur la plaque.</p>
+</section>
+
+<div class="bottom-grid">
+ <section class="small-card"><h3>Le matériel à préparer</h3><ul><li>Un ou deux saladiers</li><li>Une balance et une cuillère</li><li>Un rouleau à pâtisserie pour les sablés</li><li>L’emporte-pièce fusée</li><li>Une plaque et du papier cuisson</li><li>Un film alimentaire ou une boîte pour le repos au frais</li></ul></section>
+ <section class="small-card"><h3>Quelques idées de finition</h3><p>Quand les biscuits sont complètement froids, ajoute un peu de chocolat fondu ou un glaçage. Tu peux dessiner un hublot, des flammes ou le nom de ta mission. Laisse sécher avant de ranger les biscuits dans une boîte hermétique.</p></section>
+</div>
+<section class="warning"><h3>Sécurité en cuisine</h3><p>Demande l’aide d’un adulte pour utiliser le four et manipuler la plaque chaude. Lave-toi les mains avant de cuisiner et ne goûte pas la pâte crue : elle contient de la farine et parfois de l’œuf crus.</p></section>
+<footer>Bon atelier et bonne dégustation !</footer>
+</main>
+</body>
+</html>
